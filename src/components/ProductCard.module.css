@@ -9,6 +9,8 @@
   overflow: hidden;
   cursor: pointer;
   height: 100%;
+  width: 100%;
+  min-width: 0;
   margin: 0;
   transition: none;
 }
@@ -57,6 +59,7 @@
   gap: 0.55rem;
   padding: var(--space-4);
   flex: 1;
+  min-width: 0;
 }
 
 .meta {
@@ -82,6 +85,7 @@
   line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
 .stock {
@@ -134,23 +138,68 @@
   color: var(--red);
 }
 
-@media (max-width: 640px) {
+/* ---------- Mobile: tiles sit in a fixed 2-column grid ---------- */
+
+@media (max-width: 768px) {
   .imagePanel {
-    padding: 10%;
+    padding: 8%;
   }
 
   .body {
     padding: var(--space-3);
-    gap: 0.45rem;
+    gap: 0.4rem;
+  }
+
+  /* one line for brand · SKU so every tile in a row has the same height */
+  .meta {
+    font-size: 10px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .name {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
+  }
+
+  /* 44px minimum touch target */
+  .addBtn {
+    min-height: 44px;
+    padding: 0;
+    font-size: 0.8125rem;
+  }
+
+  .deleteBtn {
+    min-height: 32px;
+  }
+}
+
+/* Small phones: tighten, but stay at two columns */
+@media (max-width: 360px) {
+  .body {
+    padding: var(--space-2);
+  }
+
+  .name {
+    font-size: 0.85rem;
   }
 
   .addBtn {
-    font-size: 0.8125rem;
-    padding-top: 0.55rem;
+    font-size: 0.75rem;
+    gap: 0.25rem;
+  }
+}
+
+/* No sticky hover states on touch screens */
+@media (hover: none) {
+  .tile:hover .zoneRule {
+    height: 2px;
+  }
+
+  .tile:hover .image,
+  .tile:hover .addGlyph {
+    transform: none;
   }
 }
 

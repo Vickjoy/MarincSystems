@@ -1,5 +1,9 @@
 /* Category page — ink hero with zone rule, hairline sidebar, no shadows */
-.pageWrapper { min-height: 100vh; background: var(--paper); }
+
+.pageWrapper {
+  min-height: 100vh;
+  background: var(--paper);
+}
 
 /* Hero */
 .heroSection {
@@ -38,7 +42,10 @@
   padding-bottom: var(--space-6);
 }
 
-.heroEyebrow { color: rgba(246, 243, 238, 0.7); margin-bottom: var(--space-2); }
+.heroEyebrow {
+  color: rgba(246, 243, 238, 0.7);
+  margin-bottom: var(--space-2);
+}
 
 .heroTitle {
   margin: 0;
@@ -49,10 +56,17 @@
 }
 
 /* Breadcrumbs */
-.breadcrumbWrapper { background: var(--white); border-bottom: 1px solid var(--line); }
+.breadcrumbWrapper {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
 
 /* Layout */
-.mainSection { background: var(--paper); padding: var(--space-8) 0 var(--space-10); min-height: 70vh; }
+.mainSection {
+  background: var(--paper);
+  padding: var(--space-8) 0 var(--space-10);
+  min-height: 70vh;
+}
 
 .containerLayout {
   max-width: var(--container-max);
@@ -92,7 +106,10 @@
   text-transform: uppercase;
 }
 
-.subcategoryList { max-height: 70vh; overflow-y: auto; }
+.subcategoryList {
+  max-height: 70vh;
+  overflow-y: auto;
+}
 
 .subcategoryButton {
   position: relative;
@@ -111,8 +128,16 @@
   cursor: pointer;
   transition: background var(--transition-fast), border-color var(--transition-fast);
 }
-.subcategoryButton:last-child { border-bottom: none; }
-.subcategoryButton:hover { background: var(--paper); border-left-color: var(--line); color: var(--ink); }
+
+.subcategoryButton:last-child {
+  border-bottom: none;
+}
+
+.subcategoryButton:hover {
+  background: var(--paper);
+  border-left-color: var(--line);
+  color: var(--ink);
+}
 
 .subcategoryButton.active,
 .subcategoryButton.active:hover {
@@ -122,10 +147,17 @@
   font-weight: 700;
 }
 
-.noSubcategories { padding: var(--space-5); text-align: center; color: var(--muted); font-size: var(--text-sm); }
+.noSubcategories {
+  padding: var(--space-5);
+  text-align: center;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
 
-/* Mobile pills: horizontal scroll, hidden on desktop */
-.mobileCategories { display: none; }
+/* Mobile pills: hidden on desktop */
+.mobileCategories {
+  display: none;
+}
 
 .mobileCategoryPills {
   display: flex;
@@ -153,15 +185,32 @@
   cursor: pointer;
   transition: background var(--transition-fast), color var(--transition-fast);
 }
-.categoryPill:hover { border-color: var(--ink); }
+
+.categoryPill:hover {
+  border-color: var(--ink);
+}
+
 .categoryPill.activePill,
-.categoryPill.activePill:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.categoryPill.activePill:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
 
 /* Content */
-.mainContent { flex: 1; min-width: 0; }
+.mainContent {
+  flex: 1;
+  min-width: 0;
+}
 
-.categoryHeader { margin-bottom: var(--space-5); }
-.categoryHeader h2 { margin: 0 0 var(--space-3); font-size: var(--text-2xl); }
+.categoryHeader {
+  margin-bottom: var(--space-5);
+}
+
+.categoryHeader h2 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-2xl);
+}
 
 .quotationMessage {
   margin: 0;
@@ -201,13 +250,27 @@
 }
 
 .selectPrompt h3,
-.emptyState h3 { margin: 0 0 var(--space-2); font-size: var(--text-xl); }
+.emptyState h3 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-xl);
+}
+
 .selectPrompt p,
 .emptyState p,
-.errorMessage p { margin: 0; max-width: 40ch; }
-.errorMessage p { color: var(--red); font-weight: 500; }
+.errorMessage p {
+  margin: 0;
+  max-width: 40ch;
+}
 
-.stateLabel { margin-bottom: var(--space-3); color: var(--muted); }
+.errorMessage p {
+  color: var(--red);
+  font-weight: 500;
+}
+
+.stateLabel {
+  margin-bottom: var(--space-3);
+  color: var(--muted);
+}
 
 .loadingSpinner {
   width: 36px;
@@ -218,27 +281,92 @@
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
-@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
 
 /* Scrollbar */
 .subcategoryList::-webkit-scrollbar { width: 6px; }
 .subcategoryList::-webkit-scrollbar-thumb { background: var(--line); border-radius: var(--radius-sm); }
 
-/* Responsive */
+/* ---------- Responsive ---------- */
+
 @media (max-width: 1024px) {
-  .sidebar { width: 220px; min-width: 220px; }
+  .sidebar {
+    width: 220px;
+    min-width: 220px;
+  }
 }
 
+/* ---------- Mobile: fixed layout, nothing scrolls sideways ---------- */
+
 @media (max-width: 768px) {
-  .heroSection { height: 180px; }
-  .mainSection { padding: var(--space-5) 0 var(--space-8); }
-  .containerLayout { flex-direction: column; gap: var(--space-4); }
-  .sidebar { display: none; }
-  .mobileCategories { display: block; width: 100%; }
-  .productsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+  .heroSection {
+    height: 180px;
+  }
+
+  .mainSection {
+    padding: var(--space-5) 0 var(--space-8);
+  }
+
+  .containerLayout {
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  /* Subcategory buttons wrap onto extra lines instead of scrolling */
+  .mobileCategories {
+    display: block;
+    width: 100%;
+  }
+
+  .mobileCategoryPills {
+    flex-wrap: wrap;
+    overflow: visible;
+    padding-bottom: 0;
+  }
+
+  .categoryPill {
+    height: auto;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    white-space: normal;
+    text-align: left;
+  }
+
+  .categoryHeader h2 {
+    font-size: var(--text-xl);
+  }
+
+  /* Fixed two columns; rows stack down the page */
+  .productsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  .loadingState,
+  .selectPrompt,
+  .emptyState,
+  .errorMessage {
+    padding: var(--space-6) var(--space-4);
+  }
 }
 
 @media (max-width: 480px) {
-  .heroSection { height: 160px; }
-  .productsGrid { grid-template-columns: 1fr; }
+  .heroSection {
+    height: 160px;
+  }
+}
+
+/* Very small phones: still two columns, just tighter */
+@media (max-width: 360px) {
+  .productsGrid {
+    gap: var(--space-2);
+  }
 }
